@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
@@ -46,6 +47,29 @@ class ExampleTest extends TestCase
         }
 
         $this->assertSame(11, substr_count($response->getContent(), '<blockquote>'));
+    }
+
+    public function testGiftCardOfferAppearsOnlyOnTheHomepageDuringThePromotion()
+    {
+        $offer = 'Buy a $100 gift card and get a free $20 coupon.';
+        $default = 'Gift certificates available.';
+
+        try {
+            Carbon::setTestNow(Carbon::parse('2026-12-01 23:59:59', 'America/Winnipeg'));
+            $this->get('/')->assertSee($default)->assertDontSeeText($offer);
+
+            Carbon::setTestNow(Carbon::parse('2026-12-02 00:00:00', 'America/Winnipeg'));
+            $this->get('/')->assertSeeText($offer)->assertDontSee('Through Dec. 20')->assertDontSee($default);
+            $this->get('/services/laser-hair-removal')->assertSee($default)->assertDontSeeText($offer);
+
+            Carbon::setTestNow(Carbon::parse('2026-12-20 23:59:59', 'America/Winnipeg'));
+            $this->get('/')->assertSeeText($offer)->assertDontSee($default);
+
+            Carbon::setTestNow(Carbon::parse('2026-12-21 00:00:00', 'America/Winnipeg'));
+            $this->get('/')->assertSee($default)->assertDontSeeText($offer);
+        } finally {
+            Carbon::setTestNow();
+        }
     }
 
     public function testLaserPageDisplaysPricing()
@@ -162,7 +186,7 @@ class ExampleTest extends TestCase
         foreach ($pages as $path) {
             $this->get($path)
                 ->assertOk()
-                ->assertSee('href="/css/interior-palette.css?v=4.9"', false)
+                ->assertSee('href="/css/interior-palette.css?v=5.0"', false)
                 ->assertSee('Book now')
                 ->assertSee('/book?category=', false);
         }

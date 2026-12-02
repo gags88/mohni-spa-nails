@@ -77,11 +77,24 @@ MB R2H 0T7</a></li>
         </div>
     </div>
 </header>
-<div class="mh-sliderbar">
+@php
+    $winnipegDate = now('America/Winnipeg')->toDateString();
+    $showGiftCardOffer = request()->routeIs('home.show')
+        && $winnipegDate >= '2026-12-02'
+        && $winnipegDate <= '2026-12-20';
+@endphp
+<div class="mh-sliderbar{{ $showGiftCardOffer ? ' mohni-gift-offer' : '' }}">
     <div class="container">
         <div class="note_slider1">
             <div>
-                Gift certificates available.
+                @if ($showGiftCardOffer)
+                    <div class="mohni-gift-offer__content">
+                        <span class="mohni-gift-offer__title">A little extra for the holidays</span>
+                        <span>Buy a $100 gift card and get a <strong>free $20 coupon</strong>.</span>
+                    </div>
+                @else
+                    Gift certificates available.
+                @endif
             </div>
         </div>
     </div>

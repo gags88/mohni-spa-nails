@@ -17,7 +17,7 @@ return [
             ['Half Arms', '$99'],
             ['Full Arms', '$135'],
             ['Underarms', '$99'],
-            ['Hands or Feet', '$30'],
+            ['Hands or Feet', '$50'],
         ],
         'Lower Body' => [
             ['Bikini Line', '$110'],

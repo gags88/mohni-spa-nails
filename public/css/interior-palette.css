@@ -1591,6 +1591,38 @@ body {
     border-bottom-color: #ddd1c1;
 }
 
+.mh-sliderbar.mohni-gift-offer {
+    padding: 10px 0;
+    color: #fffdf9;
+    background: linear-gradient(105deg, #35443d, #45564c);
+    border-bottom-color: #35443d;
+}
+
+.mohni-gift-offer__content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 16px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.mohni-gift-offer__title {
+    color: #f4dfb8;
+    font: 500 17px/1.35 "Playfair Display", Georgia, serif;
+}
+
+.mohni-gift-offer__content strong {
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .mohni-gift-offer__content {
+        flex-direction: column;
+    }
+}
+
 .mh-navigationarea {
     border-bottom: 1px solid rgba(85, 76, 67, 0.1);
 }
