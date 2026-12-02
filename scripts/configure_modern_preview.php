@@ -1,11 +1,12 @@
 <?php
 
-if ($argc !== 2) {
-    fwrite(STDERR, "Usage: php configure_modern_preview.php <env-file>\n");
+if ($argc < 2 || $argc > 3 || ! in_array($argv[2] ?? 'preview', ['preview', 'live'], true)) {
+    fwrite(STDERR, "Usage: php configure_modern_preview.php <env-file> [preview|live]\n");
     exit(1);
 }
 
 [$script, $envPath] = $argv;
+$live = ($argv[2] ?? 'preview') === 'live';
 
 if (! is_file($envPath) || ! is_readable($envPath)) {
     fwrite(STDERR, "Environment file is missing or unreadable.\n");
@@ -14,15 +15,19 @@ if (! is_file($envPath) || ! is_readable($envPath)) {
 
 $contents = (string) file_get_contents($envPath);
 $settings = [
-    'APP_URL' => 'https://mohnispanails.com/modern',
-    'MODERN_PREVIEW_ENABLED' => 'true',
+    'APP_URL' => $live ? 'https://mohnispanails.com' : 'https://mohnispanails.com/modern',
+    'MODERN_PREVIEW_ENABLED' => $live ? 'false' : 'true',
     'MODERN_PREVIEW_DURATION' => '120',
     'MODERN_PREVIEW_PATH' => 'modern',
-    'SESSION_COOKIE' => 'mohni_modern_preview_session',
-    'SESSION_PATH' => '/modern',
+    'SESSION_COOKIE' => $live ? 'mohni_live_session' : 'mohni_modern_preview_session',
+    'SESSION_PATH' => $live ? '/' : '/modern',
     'SESSION_LIFETIME' => '120',
     'SESSION_SECURE_COOKIE' => 'true',
 ];
+
+if ($live) {
+    $settings['APP_DEBUG'] = 'false';
+}
 
 foreach ($settings as $key => $value) {
     $encodedValue = '"'.str_replace(
@@ -45,4 +50,4 @@ if (file_put_contents($envPath, $contents, LOCK_EX) === false) {
     exit(1);
 }
 
-echo "Modern preview environment configured.\n";
+echo $live ? "Live environment configured.\n" : "Modern preview environment configured.\n";

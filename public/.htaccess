@@ -5,6 +5,9 @@
 
     RewriteEngine On
 
+    RewriteRule ^old(?:/|$) - [L]
+    RewriteRule ^modern(?:/(.*))?$ /$1 [R=302,L,NE]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

@@ -1,4 +1,4 @@
-name: Deploy Modern Preview to Hostinger
+name: Deploy Mohni Website to Hostinger
 
 on:
   push:
@@ -104,6 +104,7 @@ jobs:
             --exclude='storage/logs/' \
             --exclude='public/image/' \
             --exclude='public/storage' \
+            --exclude='/public/old/' \
             --exclude='public/images/banner1.png' \
             --exclude='public/images/banner2.png' \
             --exclude='resources/css/' \
@@ -147,7 +148,13 @@ jobs:
             cp "$SOURCE_APP_ROOT/.env" "$APP_ROOT/.env"
           fi
 
-          "$PHP" scripts/configure_modern_preview.php "$APP_ROOT/.env"
+          if [ "$(readlink -f "$WEB_ROOT")" = "$APP_ROOT/public" ]; then
+            DEPLOYMENT_MODE=live
+          else
+            DEPLOYMENT_MODE=preview
+          fi
+
+          "$PHP" scripts/configure_modern_preview.php "$APP_ROOT/.env" "$DEPLOYMENT_MODE"
           chmod 600 "$APP_ROOT/.env"
 
           mkdir -p \
@@ -181,7 +188,9 @@ jobs:
             ln -s "$APP_ROOT/storage/app/public" "$STORAGE_LINK"
           fi
 
-          if [ -L "$MODERN_PUBLIC" ]; then
+          if [ "$DEPLOYMENT_MODE" = live ]; then
+            test -f "$WEB_ROOT/old/.htaccess"
+          elif [ -L "$MODERN_PUBLIC" ]; then
             ln -sfn "$APP_ROOT/public" "$MODERN_PUBLIC"
           elif [ -e "$MODERN_PUBLIC" ]; then
             BACKUP_PATH="${MODERN_PUBLIC}_backup_$(date +%Y%m%d_%H%M%S)"
@@ -192,11 +201,29 @@ jobs:
             ln -s "$APP_ROOT/public" "$MODERN_PUBLIC"
           fi
 
-          echo 'Modern preview deployment complete.'
+          echo "Modern site deployment complete in $DEPLOYMENT_MODE mode."
           REMOTE_SCRIPT
 
-      - name: Verify password-protected modern preview
+      - name: Verify deployed website
         run: |
+          ROOT_PAGE="$RUNNER_TEMP/mohni-root.html"
+          BASE_URL=https://mohnispanails.com
+          curl --fail --silent --show-error "$BASE_URL/?deployment=$GITHUB_SHA" --output "$ROOT_PAGE"
+
+          if grep -q 'Feel at home' "$ROOT_PAGE"; then
+            for path in old/ old/services/laser-hair-removal old/css/app.css; do
+              STATUS=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+                "$BASE_URL/$path?deployment=$GITHUB_SHA")
+              if [ "$STATUS" != '401' ]; then
+                echo "::error::Expected /$path to require authentication, received $STATUS."
+                exit 1
+              fi
+            done
+            curl --fail --silent --show-error --output /dev/null "$BASE_URL/css/interior-palette.css"
+            curl --fail --silent --show-error --output /dev/null "$BASE_URL/services/laser-hair-removal"
+            exit 0
+          fi
+
           LOGIN_PAGE="$RUNNER_TEMP/modern-preview-login.html"
           PREVIEW_URL="https://mohnispanails.com/modern/?deployment=$GITHUB_SHA"
 
