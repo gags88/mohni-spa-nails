@@ -1614,6 +1614,7 @@ body {
 }
 
 .mohni-gift-offer__content strong {
+    color: inherit;
     font-weight: 700;
 }
 

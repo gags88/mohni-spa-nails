@@ -186,7 +186,7 @@ class ExampleTest extends TestCase
         foreach ($pages as $path) {
             $this->get($path)
                 ->assertOk()
-                ->assertSee('href="/css/interior-palette.css?v=5.0"', false)
+                ->assertSee('href="/css/interior-palette.css?v=5.0.1"', false)
                 ->assertSee('Book now')
                 ->assertSee('/book?category=', false);
         }
