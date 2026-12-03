@@ -11,7 +11,7 @@
                 <h1 id="service-{{ $serviceKey }}-title">{{ $service['title'] }}</h1>
                 <p class="mohni-editorial-service__intro">{{ $service['intro'] }}</p>
                 <div class="mohni-inline-actions">
-                    <a href="{{ route('booking.index', ['category' => $service['title']], false) }}" class="mh-btn">Book now</a>
+                    <a href="{{ config('services.booking.url') }}" class="mh-btn">Book now</a>
                     @if (!empty($service['price_anchor']))
                         <a href="#{{ $service['price_anchor'] }}" class="mohni-text-link">View pricing <span aria-hidden="true">&darr;</span></a>
                     @endif

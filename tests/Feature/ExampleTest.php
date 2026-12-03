@@ -186,11 +186,17 @@ class ExampleTest extends TestCase
         ];
 
         foreach ($pages as $path) {
-            $this->get($path)
+            $response = $this->get($path)
                 ->assertOk()
                 ->assertSee('href="/css/interior-palette.css?v=5.0.1"', false)
                 ->assertSee('Book now')
-                ->assertSee('/book?category=', false);
+                ->assertSee('href="' . config('services.booking.url') . '"', false);
+
+            $this->assertDoesNotMatchRegularExpression(
+                '~href="(?:(?:https?:)?//(?:www\.)?mohnispanails\.com)?/book(?:[/?#"]|$)~i',
+                $response->getContent(),
+                $path . ' should link to Square booking'
+            );
         }
     }
 
