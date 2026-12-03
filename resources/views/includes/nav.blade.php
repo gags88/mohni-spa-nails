@@ -9,7 +9,7 @@
                             </li>
                             <li><a href="tel:+12042194071"><i class="fa fa-phone"></i>+1 204 219 4071</a></li>
                             <li><a href="https://www.google.com/maps/place/250+Marion+St+Unit+102,+Winnipeg,+MB+R2H+0T7/@49.8815522,-97.1190446,705m/data=!3m2!1e3!4b1!4m6!3m5!1s0x52ea76cadfeaa893:0xb42faa4bcbf4d46!8m2!3d49.8815522!4d-97.1164697!16s%2Fg%2F11rc9mn49q?entry=ttu&g_ep=EgoyMDI2MDUwNi4wIKXMDSoASAFQAw%3D%3D" target="_blank"><i class="fa fa-map"></i>250 Marion St #102, Winnipeg,
-MB R2H 0T7</a></li>
+                                    MB R2H 0T7</a></li>
                         </ul>
                     </div>
                     <div class="mh-socialicons-area hidden-xs">
@@ -78,24 +78,24 @@ MB R2H 0T7</a></li>
     </div>
 </header>
 @php
-    $winnipegDate = now('America/Winnipeg')->toDateString();
-    $showGiftCardOffer = request()->routeIs('home.show')
-        && $winnipegDate >= '2026-12-02'
-        && $winnipegDate <= '2026-12-20';
-@endphp
-<div class="mh-sliderbar{{ $showGiftCardOffer ? ' mohni-gift-offer' : '' }}">
+$winnipegDate = now('America/Winnipeg')->toDateString();
+$showGiftCardOffer = request()->routeIs('home.show')
+&& $winnipegDate >= '2026-12-02'
+&& $winnipegDate <= '2026-12-20' ;
+    @endphp
+    <div class="mh-sliderbar{{ $showGiftCardOffer ? ' mohni-gift-offer' : '' }}">
     <div class="container">
         <div class="note_slider1">
             <div>
                 @if ($showGiftCardOffer)
-                    <div class="mohni-gift-offer__content">
-                        <span class="mohni-gift-offer__title">A little extra for the holidays</span>
-                        <span>Buy a $100 gift card and get a <strong>free $20 coupon</strong>.</span>
-                    </div>
+                <div class="mohni-gift-offer__content">
+                    <span class="mohni-gift-offer__title">A little extra for the holidays</span>
+                    <span>Buy a $100 gift certificate and get a <strong>free $20 coupon</strong>.</span>
+                </div>
                 @else
-                    Gift certificates available.
+                Gift certificates available.
                 @endif
             </div>
         </div>
     </div>
-</div>
+    </div>

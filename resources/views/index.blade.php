@@ -38,7 +38,8 @@
         @php
             $services = [
                 ['title' => 'Laser Hair Removal', 'label' => 'Our specialty', 'image' => '/images/hero/laser-luxury-hero-v2.webp', 'url' => '/services/laser-hair-removal', 'featured' => true],
-                ['title' => 'Facials & HydraFacial', 'label' => 'Skin', 'image' => '/images/services/editorial/facial-treatment-v3.webp', 'url' => '/services/facials'],
+                ['title' => 'Facials', 'label' => 'Skin', 'image' => '/images/services/editorial/facial-treatment-v3.webp', 'url' => '/services/facials'],
+                ['title' => 'HydraFacial', 'label' => 'Skin', 'image' => '/images/services/editorial/hydrafacial-v2.webp', 'url' => '/services/hydra-facial'],
                 ['title' => 'Microneedling', 'label' => 'Skin', 'image' => '/images/services/editorial/microneedling-v2.webp', 'url' => '/services/micro-needling'],
                 ['title' => 'Dermaplaning', 'label' => 'Skin', 'image' => '/images/services/editorial/dermaplaning-v2.webp', 'url' => '/services/dermaplaning'],
                 ['title' => 'Body Treatments', 'label' => 'Body', 'image' => '/images/services/body-treatment-wraps.jpeg', 'url' => '/services/body-treatments'],

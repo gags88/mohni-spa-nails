@@ -28,21 +28,23 @@ class ExampleTest extends TestCase
             ->assertSee('Kids Manicure &amp; Pedicure', false)
             ->assertSee('Client Reviews')
             ->assertDontSee('Our laser focus')
-            ->assertDontSee('Su'.'garing');
+            ->assertDontSee('Su' . 'garing');
 
-        foreach ([
-            'Navneet Garcha',
-            'Rochelle Trenchard',
-            'Barbara Parkin',
-            'Brittney Ann',
-            'Marilynne',
-            'Kristina K',
-            'Marie Cecile Kotyk',
-            'Lorraine Thistlethwaite',
-            'Jaspreet Sond',
-            'Jhenifer Timpug',
-            'Navjot Singh Bhatti',
-        ] as $reviewer) {
+        foreach (
+            [
+                'Navneet Garcha',
+                'Rochelle Trenchard',
+                'Barbara Parkin',
+                'Brittney Ann',
+                'Marilynne',
+                'Kristina K',
+                'Marie Cecile Kotyk',
+                'Lorraine Thistlethwaite',
+                'Jaspreet Sond',
+                'Jhenifer Timpug',
+                'Navjot Singh Bhatti',
+            ] as $reviewer
+        ) {
             $response->assertSee($reviewer);
         }
 
@@ -51,7 +53,7 @@ class ExampleTest extends TestCase
 
     public function testGiftCardOfferAppearsOnlyOnTheHomepageDuringThePromotion()
     {
-        $offer = 'Buy a $100 gift card and get a free $20 coupon.';
+        $offer = 'Buy a $100 gift certificate and get a free $20 coupon.';
         $default = 'Gift certificates available.';
 
         try {
@@ -112,7 +114,7 @@ class ExampleTest extends TestCase
         foreach (['/', '/services/facials', '/services/laser-hair-removal'] as $path) {
             $this->get($path)
                 ->assertOk()
-                ->assertSee('href="'.$bookingUrl.'"', false);
+                ->assertSee('href="' . $bookingUrl . '"', false);
         }
     }
 
@@ -146,17 +148,17 @@ class ExampleTest extends TestCase
                 ->assertSee($service)
                 ->assertSee($price);
 
-            $configuredItemCount = collect(config('service-pricing.'.$menuKey.'.groups'))
+            $configuredItemCount = collect(config('service-pricing.' . $menuKey . '.groups'))
                 ->sum(function ($group) {
                     return count($group['items']);
                 });
 
-            $this->assertSame($expectedItemCount, $configuredItemCount, 'Unexpected configured treatment count for '.$path);
+            $this->assertSame($expectedItemCount, $configuredItemCount, 'Unexpected configured treatment count for ' . $path);
 
             $this->assertSame(
                 $expectedItemCount,
                 substr_count($response->getContent(), 'class="mohni-treatment-menu__item"'),
-                'Unexpected treatment count for '.$path
+                'Unexpected treatment count for ' . $path
             );
 
             $response->assertDontSee('class="mohni-treatment-menu__book"', false)
@@ -220,14 +222,14 @@ class ExampleTest extends TestCase
                 $this->assertLessThan(
                     strpos($content, 'mohni-treatment-menu'),
                     strpos($content, 'mohni-service-overview'),
-                    'Pricing should follow the treatment overview on '.$path
+                    'Pricing should follow the treatment overview on ' . $path
                 );
 
                 if (str_contains($content, 'mohni-service-guides')) {
                     $this->assertLessThan(
                         strpos($content, 'mohni-treatment-menu'),
                         strpos($content, 'mohni-service-guides'),
-                        'Pricing should follow the treatment guidance on '.$path
+                        'Pricing should follow the treatment guidance on ' . $path
                     );
                 }
 
@@ -287,14 +289,14 @@ class ExampleTest extends TestCase
         ];
 
         foreach ($menus as $menuKey => [$expected, $unrelated]) {
-            $names = collect(config('service-pricing.'.$menuKey.'.groups'))
+            $names = collect(config('service-pricing.' . $menuKey . '.groups'))
                 ->flatMap(function ($group) {
                     return collect($group['items'])->pluck('name');
                 })
                 ->all();
 
-            $this->assertContains($expected, $names, 'Expected treatment missing from '.$menuKey);
-            $this->assertNotContains($unrelated, $names, 'Unrelated treatment leaked into '.$menuKey);
+            $this->assertContains($expected, $names, 'Expected treatment missing from ' . $menuKey);
+            $this->assertNotContains($unrelated, $names, 'Unrelated treatment leaked into ' . $menuKey);
         }
 
         $bodyNames = collect(config('service-pricing.body-treatments.groups'))->flatMap(function ($group) {
@@ -313,9 +315,9 @@ class ExampleTest extends TestCase
 
     public function testRemovedServiceIsUnavailable()
     {
-        $removedService = 'Su'.'garing';
+        $removedService = 'Su' . 'garing';
 
-        $this->get('/services/'.strtolower($removedService))->assertNotFound();
+        $this->get('/services/' . strtolower($removedService))->assertNotFound();
         $this->get('/')->assertDontSee($removedService);
     }
 }
