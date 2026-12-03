@@ -85,7 +85,9 @@ class ExampleTest extends TestCase
             ->assertSee('$225')
             ->assertSee('Women')
             ->assertSee('Men')
-            ->assertSee('Promotions')
+            ->assertSee('Laser Promotions')
+            ->assertSee('id="laser-promotions"', false)
+            ->assertSeeText('To discuss or book a laser promotion, call 204-219-4071.')
             ->assertSee('Half Legs + Bikini Line or Underarms')
             ->assertSee('Full Back + Chest + Abdomen')
             ->assertSee('Choose Any 3 Full Areas (Men)')
@@ -188,7 +190,7 @@ class ExampleTest extends TestCase
         foreach ($pages as $path) {
             $response = $this->get($path)
                 ->assertOk()
-                ->assertSee('href="/css/interior-palette.css?v=5.0.1"', false)
+                ->assertSee('href="/css/interior-palette.css?v=5.0.2"', false)
                 ->assertSee('Book now')
                 ->assertSee('href="' . config('services.booking.url') . '"', false);
 

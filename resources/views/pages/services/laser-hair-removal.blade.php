@@ -145,16 +145,19 @@ $laserPromotionTerms = config('laser-promotion-terms');
 
         <div class="mohni-laser-accordion">
             @foreach ($laserPricing as $audience => $sections)
-            <details class="mohni-laser-accordion__item" name="laser-pricing">
+            <details class="mohni-laser-accordion__item" name="laser-pricing" @if ($audience === 'Promotions') id="laser-promotions" @endif>
                 <summary>
                     <span>
                         <small>Laser hair removal</small>
-                        <strong>{{ $audience }}</strong>
+                        <strong>{{ $audience === 'Promotions' ? 'Laser Promotions' : $audience }}</strong>
                     </span>
                     <i aria-hidden="true"></i>
                 </summary>
 
                 <div class="mohni-laser-accordion__body">
+                    @if ($audience === 'Promotions')
+                    <p class="mohni-laser-promotions__booking">To discuss or book a laser promotion, call <a href="tel:+12042194071">204-219-4071</a>.</p>
+                    @endif
                     @foreach ($sections as $section => $items)
                     <section class="mohni-laser-price-group" aria-labelledby="laser-{{ Str::slug($audience) }}-{{ Str::slug($section) }}">
                         <h3 id="laser-{{ Str::slug($audience) }}-{{ Str::slug($section) }}">{{ $section }}</h3>
