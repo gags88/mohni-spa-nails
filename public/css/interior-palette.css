@@ -2552,17 +2552,6 @@ body {
     color: var(--mohni-charcoal);
 }
 
-.mohni-laser-promotions__booking {
-    grid-column: 1 / -1;
-    margin: 0;
-}
-
-.mohni-laser-promotions__booking a {
-    color: inherit;
-    font-weight: 700;
-    text-decoration: underline;
-}
-
 .mohni-laser-promotion-terms {
     grid-column: 1 / -1;
     margin-top: 4px;
