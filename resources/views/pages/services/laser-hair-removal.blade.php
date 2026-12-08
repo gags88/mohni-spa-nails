@@ -161,7 +161,7 @@ $laserPromotionTerms = config('laser-promotion-terms');
                         <ul class="list-unstyled">
                             @foreach ($items as [$name, $price])
                             <li>
-                                <span>{{ $name }}</span>
+                                <span>{{ \App\Services\Square\ServiceDisplayName::forCategory(\App\Services\Square\ServiceDisplayName::LASER_CATEGORIES[$audience], $name) }}</span>
                                 <strong>{{ $price }}</strong>
                             </li>
                             @endforeach

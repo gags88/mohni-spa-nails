@@ -3,6 +3,7 @@
 
 declare(strict_types=1);
 
+use App\Services\Square\ServiceDisplayName;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\RequestException;
 
@@ -498,8 +499,14 @@ function buildPlan(array $manifest, array $candidates, array $categoryIndex, str
     foreach ($manifest as $desired) {
         $targetCategory = $categoryIndex[normalize($desired['category'])] ?? null;
         $name = normalize($desired['name']);
-        $matches = array_values(array_filter($candidates, function (array $candidate) use ($name): bool {
-            return in_array($name, $candidate['names'], true);
+        $displayCategory = match ($desired['category']) {
+            'Laser Hair Removal - Women' => ServiceDisplayName::LASER_CATEGORIES['Women'],
+            'Laser Hair Removal - Men' => ServiceDisplayName::LASER_CATEGORIES['Men'],
+            default => $desired['category'],
+        };
+        $displayName = normalize(ServiceDisplayName::forCategory($displayCategory, $desired['name']));
+        $matches = array_values(array_filter($candidates, function (array $candidate) use ($name, $displayName): bool {
+            return in_array($name, $candidate['names'], true) || in_array($displayName, $candidate['names'], true);
         }));
 
         if ($desired['duration_ms'] !== null) {

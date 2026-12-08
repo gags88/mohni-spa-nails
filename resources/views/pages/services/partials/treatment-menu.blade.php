@@ -1,6 +1,7 @@
 @php
     $menuId = 'treatment-menu-' . $menuKey . (!empty($menuIdSuffix) ? '-' . $menuIdSuffix : '');
     $menu = config('service-pricing.' . $menuKey);
+    $bookingCategory = \App\Services\Square\ServiceDisplayName::HAIR_REMOVAL_CATEGORIES[$menuKey] ?? '';
 
     if (!empty($only)) {
         $menu['groups'] = collect($menu['groups'])->map(function ($group) use ($only) {
@@ -54,7 +55,7 @@
                         @foreach ($group['items'] as $item)
                             <li class="mohni-treatment-menu__item">
                                 <div class="mohni-treatment-menu__details">
-                                    <span class="mohni-treatment-menu__name">{{ $item['name'] }}</span>
+                                    <span class="mohni-treatment-menu__name">{{ \App\Services\Square\ServiceDisplayName::forCategory($bookingCategory, $item['name']) }}</span>
                                     @if (!empty($item['duration']))
                                         <span class="mohni-treatment-menu__duration">{{ $item['duration'] }}</span>
                                     @endif
