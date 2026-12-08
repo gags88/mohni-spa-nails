@@ -15,15 +15,17 @@ final class ServiceDisplayName
         'threading' => 'Threading',
     ];
 
+    private const PREFIXES = [
+        'Women laser services' => 'Women’s Laser Hair Removal',
+        'Men laser services' => 'Men’s Laser Hair Removal',
+        'Laser Promotions' => 'Laser Promotion',
+        'Waxing' => 'Waxing',
+        'Threading' => 'Threading',
+    ];
+
     public static function forCategory(string $category, string $name): string
     {
-        $prefix = match ($category) {
-            'Women laser services' => 'Women’s Laser Hair Removal',
-            'Men laser services' => 'Men’s Laser Hair Removal',
-            'Laser Promotions' => 'Laser Promotion',
-            'Waxing', 'Threading' => $category,
-            default => '',
-        };
+        $prefix = self::PREFIXES[$category] ?? '';
 
         return $prefix === '' ? $name : $prefix.' — '.$name;
     }

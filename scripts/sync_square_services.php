@@ -499,11 +499,11 @@ function buildPlan(array $manifest, array $candidates, array $categoryIndex, str
     foreach ($manifest as $desired) {
         $targetCategory = $categoryIndex[normalize($desired['category'])] ?? null;
         $name = normalize($desired['name']);
-        $displayCategory = match ($desired['category']) {
+        $laserCategoryAliases = [
             'Laser Hair Removal - Women' => ServiceDisplayName::LASER_CATEGORIES['Women'],
             'Laser Hair Removal - Men' => ServiceDisplayName::LASER_CATEGORIES['Men'],
-            default => $desired['category'],
-        };
+        ];
+        $displayCategory = $laserCategoryAliases[$desired['category']] ?? $desired['category'];
         $displayName = normalize(ServiceDisplayName::forCategory($displayCategory, $desired['name']));
         $matches = array_values(array_filter($candidates, function (array $candidate) use ($name, $displayName): bool {
             return in_array($name, $candidate['names'], true) || in_array($displayName, $candidate['names'], true);
