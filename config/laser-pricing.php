@@ -49,12 +49,9 @@ return [
         ],
     ],
     'Promotions' => [
-        'Session Package' => [
-            ['Purchase 5 Sessions, Get 1 Free (Single Area)', 'From $550'],
-        ],
         'Women — Body Laser' => [
             ['Choose Any 3 Full Areas', '$399'],
-            ['Choose Any 5 Full Areas', '$549'],
+            ['Choose Any 5 Full Areas', '$650'],
             ['Each Additional Area (No Maximum)', '$50'],
         ],
         'Women — Combination Offers' => [
