@@ -89,7 +89,7 @@ class ExampleTest extends TestCase
             ->assertSee('Men')
             ->assertSee('Promotions')
             ->assertSee('Half Legs + Bikini Line or Underarms')
-            ->assertSee('Full Back + Chest + Abdomen')
+            ->assertSee('Laser Promotion — Full Back + Chest + Abdomen (Men)')
             ->assertSee('Choose Any 3 Full Areas (Men)')
             ->assertSee('Packages are non-refundable and non-transferable.')
             ->assertSee('Prices are plus GST.')

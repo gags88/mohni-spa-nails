@@ -62,7 +62,7 @@ return [
             ['Full Legs + Bikini Line or Underarms', '$225'],
         ],
         'Men — Package Offers' => [
-            ['Full Back + Chest + Abdomen', '$299'],
+            ['Full Back + Chest + Abdomen (Men)', '$299'],
             ['Choose Any 3 Full Areas (Men)', '$499'],
         ],
     ],
