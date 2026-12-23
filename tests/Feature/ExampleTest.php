@@ -339,7 +339,7 @@ class ExampleTest extends TestCase
         $this->get('/services/facials')
             ->assertOk()
             ->assertSee('id="hydrafacial"', false)
-            ->assertSeeInOrder(['Signature HydraFacial', '$130', 'Deluxe HydraFacial', '$140', 'Platinum HydraFacial', '$150']);
+            ->assertSeeInOrder(['Signature HydraFacial', '$130', 'Deluxe HydraFacial', '$140', 'Platinum HydraFacial', '$165']);
 
         $this->get('/services/japanese-head-spa')
             ->assertOk()

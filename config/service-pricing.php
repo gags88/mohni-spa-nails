@@ -23,11 +23,10 @@ return [
         ], [
             'title' => 'HydraFacial',
             'wide' => true,
-            'square_category' => 'HydraFacial',
             'items' => [
                 ['name' => 'Signature HydraFacial', 'duration' => '45 min', 'price' => '$130'],
                 ['name' => 'Deluxe HydraFacial', 'duration' => '60 min', 'price' => '$140'],
-                ['name' => 'Platinum HydraFacial', 'duration' => '1 hr 15 min', 'price' => '$150'],
+                ['name' => 'Platinum HydraFacial', 'duration' => '1 hr 15 min', 'price' => '$165'],
             ],
         ]],
     ],

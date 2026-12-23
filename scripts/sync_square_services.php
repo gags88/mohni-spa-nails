@@ -281,7 +281,7 @@ function buildManifest(array $pricing, array $laserPricing): array
     foreach ($categoryByMenu as $menuKey => $category) {
         foreach ($pricing[$menuKey]['groups'] as $group) {
             foreach ($group['items'] as $item) {
-                $manifest[] = manifestRow($group['square_category'] ?? $category, $item['name'], $item['price'], $item['duration'] ?? null);
+                $manifest[] = manifestRow($category, $item['name'], $item['price'], $item['duration'] ?? null);
             }
         }
     }
