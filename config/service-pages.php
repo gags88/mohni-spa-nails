@@ -25,13 +25,13 @@ return [
         'alt' => 'Relaxing facial treatment at Mohni Nail and Spa',
         'price_anchor' => 'treatment-menu-facials',
     ],
-    'hydra-facial' => [
-        'eyebrow' => 'Deep hydration',
-        'title' => 'HydraFacial',
-        'intro' => 'A multi-step cleansing, exfoliation and hydration experience tailored to the level of care your skin needs.',
-        'image' => '/images/services/editorial/hydrafacial-v2.webp',
-        'alt' => 'HydraFacial treatment',
-        'price_anchor' => 'treatment-menu-hydra-facial',
+    'japanese-head-spa' => [
+        'eyebrow' => 'Scalp care',
+        'title' => 'Japanese Head Spa',
+        'intro' => 'A relaxing scalp treatment that combines a gentle cleanse, a soothing rinse and scalp massage.',
+        'image' => '/images/services/editorial/japanese-head-spa.webp',
+        'alt' => 'Japanese head spa with a scalp massage and halo rinse',
+        'price_anchor' => 'treatment-menu-japanese-head-spa',
     ],
     'makeup' => [
         'eyebrow' => 'Finishing touches',

@@ -266,10 +266,10 @@ function buildManifest(array $pricing, array $laserPricing): array
         'facials' => 'Facials',
         'body-treatments' => 'Body Treatments',
         'dermaplaning' => 'Dermaplaning',
-        'hydra-facial' => 'HydraFacial',
         'micro-needling' => 'Microneedling',
         'microdermabrasion' => 'Microdermabrasion',
         'massage' => 'Massage',
+        'japanese-head-spa' => 'Japanese Head Spa',
         'makeup' => 'Makeup',
         'waxing' => 'Waxing',
         'threading' => 'Threading',
@@ -281,7 +281,7 @@ function buildManifest(array $pricing, array $laserPricing): array
     foreach ($categoryByMenu as $menuKey => $category) {
         foreach ($pricing[$menuKey]['groups'] as $group) {
             foreach ($group['items'] as $item) {
-                $manifest[] = manifestRow($category, $item['name'], $item['price'], $item['duration'] ?? null);
+                $manifest[] = manifestRow($group['square_category'] ?? $category, $item['name'], $item['price'], $item['duration'] ?? null);
             }
         }
     }

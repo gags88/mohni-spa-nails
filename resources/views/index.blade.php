@@ -39,11 +39,12 @@
             $services = [
                 ['title' => 'Laser Hair Removal', 'label' => 'Our specialty', 'image' => '/images/hero/laser-luxury-hero-v2.webp', 'url' => '/services/laser-hair-removal', 'featured' => true],
                 ['title' => 'Facials', 'label' => 'Skin', 'image' => '/images/services/editorial/facial-treatment-v3.webp', 'url' => '/services/facials'],
-                ['title' => 'HydraFacial', 'label' => 'Skin', 'image' => '/images/services/editorial/hydrafacial-v2.webp', 'url' => '/services/hydra-facial'],
                 ['title' => 'Microneedling', 'label' => 'Skin', 'image' => '/images/services/editorial/microneedling-v2.webp', 'url' => '/services/micro-needling'],
                 ['title' => 'Dermaplaning', 'label' => 'Skin', 'image' => '/images/services/editorial/dermaplaning-v2.webp', 'url' => '/services/dermaplaning'],
+                ['title' => 'Microdermabrasion', 'label' => 'Skin', 'image' => config('service-pages.microdermabrasion.image'), 'url' => '/services/microdermabrasion'],
                 ['title' => 'Body Treatments', 'label' => 'Body', 'image' => '/images/services/body-treatment-wraps.jpeg', 'url' => '/services/body-treatments'],
                 ['title' => 'Massage', 'label' => 'Body', 'image' => '/images/services/editorial/massage-v2.webp', 'url' => '/services/massage'],
+                ['title' => 'Japanese Head Spa', 'label' => 'Scalp care', 'image' => config('service-pages.japanese-head-spa.image'), 'alt' => config('service-pages.japanese-head-spa.alt'), 'url' => '/services/japanese-head-spa'],
                 ['title' => 'Waxing', 'label' => 'Hair removal', 'image' => '/images/services/waxing.JPG', 'url' => '/services/waxing'],
                 ['title' => 'Brows & Tinting', 'label' => 'Beauty', 'image' => '/images/services/editorial/threading-v2.webp', 'url' => '/services/threading'],
                 ['title' => 'Manicure & Pedicure', 'label' => 'Nails', 'image' => '/images/services/mani-pedi.JPG', 'url' => '/services/manicure-pedicure'],
@@ -54,7 +55,7 @@
         <div class="mohni-service-grid">
             @foreach ($services as $service)
                 <a href="{{ $service['url'] }}" class="mohni-service-card {{ !empty($service['featured']) ? 'mohni-service-card--featured' : '' }}">
-                    <img src="{{ $service['image'] }}" alt="{{ $service['title'] }} at Mohni Spa & Nails" loading="lazy">
+                    <img src="{{ $service['image'] }}" alt="{{ $service['alt'] ?? ($service['title'] . ' at Mohni Spa & Nails') }}" loading="lazy">
                     <span class="mohni-service-card__shade" aria-hidden="true"></span>
                     <span class="mohni-service-card__content">
                         <small>{{ $service['label'] }}</small>

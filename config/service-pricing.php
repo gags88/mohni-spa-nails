@@ -20,6 +20,15 @@ return [
                 ['name' => 'Face and Neck Bleach', 'duration' => '25 min', 'price' => '$30'],
                 $ledLightTherapy,
             ],
+        ], [
+            'title' => 'HydraFacial',
+            'wide' => true,
+            'square_category' => 'HydraFacial',
+            'items' => [
+                ['name' => 'Signature HydraFacial', 'duration' => '45 min', 'price' => '$130'],
+                ['name' => 'Deluxe HydraFacial', 'duration' => '60 min', 'price' => '$140'],
+                ['name' => 'Platinum HydraFacial', 'duration' => '1 hr 15 min', 'price' => '$150'],
+            ],
         ]],
     ],
     'body-treatments' => [
@@ -43,20 +52,6 @@ return [
             'items' => [
                 ['name' => 'Dermaplaning', 'duration' => '40 min', 'price' => '$85'],
                 ['name' => 'Dermaplaning Facial', 'duration' => '1 hr 15 min', 'price' => '$125'],
-            ],
-        ]],
-    ],
-    'hydra-facial' => [
-        'title' => 'HydraFacial treatments',
-        'intro' => 'Select the level of cleansing, exfoliation and hydration your skin needs.',
-        'groups' => [[
-            'title' => 'HydraFacial',
-            'wide' => true,
-            'items' => [
-                ['name' => 'Signature HydraFacial', 'duration' => '45 min', 'price' => '$130'],
-                ['name' => 'Deluxe HydraFacial', 'duration' => '60 min', 'price' => '$140'],
-                ['name' => 'Platinum HydraFacial', 'duration' => '1 hr 15 min', 'price' => '$150'],
-                $ledLightTherapy,
             ],
         ]],
     ],
@@ -97,6 +92,18 @@ return [
                 ['name' => 'Hot Stone Massage', 'duration' => '60 min', 'price' => '$80'],
                 ['name' => 'Foot Massage', 'duration' => '30 min', 'price' => '$50'],
                 ['name' => 'Foot Massage', 'duration' => '60 min', 'price' => '$70'],
+            ],
+        ]],
+    ],
+    'japanese-head-spa' => [
+        'title' => 'Japanese Head Spa pricing',
+        'intro' => 'Choose a 45- or 60-minute appointment.',
+        'groups' => [[
+            'title' => 'Japanese Head Spa',
+            'wide' => true,
+            'items' => [
+                ['name' => 'Japanese Head Spa', 'duration' => '45 min', 'price' => '$99'],
+                ['name' => 'Japanese Head Spa', 'duration' => '60 min', 'price' => '$125'],
             ],
         ]],
     ],

@@ -36,7 +36,7 @@
             <div class="container">
                 <div class="mohni-service-guides__grid">
                     @foreach ($content['sections'] as $section)
-                        <article class="mohni-service-guide">
+                        <article class="mohni-service-guide" @if (!empty($section['id'])) id="{{ $section['id'] }}" @endif>
                             @unless ($isMicroneedling)
                                 <span class="mohni-service-guide__number">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                             @endunless

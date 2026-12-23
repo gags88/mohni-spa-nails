@@ -134,8 +134,7 @@ class ExampleTest extends TestCase
     public function testServicePagesDisplayCurrentTreatmentMenus()
     {
         $pages = [
-            '/services/facials' => ['facials', 'LED Light Therapy Treatment (optional add-on)', '$25', 9],
-            '/services/hydra-facial' => ['hydra-facial', 'LED Light Therapy Treatment (optional add-on)', '$25', 4],
+            '/services/facials' => ['facials', 'LED Light Therapy Treatment (optional add-on)', '$25', 12],
             '/services/body-treatments' => ['body-treatments', 'Body Wrap', '$165', 2],
             '/services/waxing' => ['waxing', 'Brazilian (Women Only)', '$65', 21],
             '/services/threading' => ['threading', 'Full Face (Including Eyebrows)', '$30', 8],
@@ -174,7 +173,7 @@ class ExampleTest extends TestCase
             '/services/body-treatments',
             '/services/dermaplaning',
             '/services/facials',
-            '/services/hydra-facial',
+            '/services/japanese-head-spa',
             '/services/laser-hair-removal',
             '/services/makeup',
             '/services/manicure-pedicure',
@@ -208,7 +207,7 @@ class ExampleTest extends TestCase
             '/services/body-treatments',
             '/services/dermaplaning',
             '/services/facials',
-            '/services/hydra-facial',
+            '/services/japanese-head-spa',
             '/services/makeup',
             '/services/manicure-pedicure',
             '/services/massage',
@@ -250,7 +249,7 @@ class ExampleTest extends TestCase
     {
         $pages = [
             '/services/dermaplaning' => ['Dermaplaning pricing', '$85'],
-            '/services/hydra-facial' => ['HydraFacial treatments', '$130'],
+            '/services/facials' => ['Signature HydraFacial', '$130'],
             '/services/makeup' => ['Makeup application', '$85+'],
             '/services/massage' => ['Massage and restorative care', '$50'],
             '/services/micro-needling' => ['Microneedling pricing', '$375'],
@@ -289,7 +288,6 @@ class ExampleTest extends TestCase
             'body-treatments' => ['Body Glow', 'Makeup Application'],
             'dermaplaning' => ['Dermaplaning Facial', 'Signature HydraFacial'],
             'facials' => ['Customized Facial', 'Microneedling'],
-            'hydra-facial' => ['Platinum HydraFacial', 'Dermaplaning Facial'],
             'makeup' => ['Makeup Application', 'Hot Stone Massage'],
             'massage' => ['Relaxation Massage by Esthetician', 'Makeup Application'],
             'micro-needling' => ['Full Face & Neck', 'Anti-Aging Facial'],
@@ -319,6 +317,38 @@ class ExampleTest extends TestCase
             ['Relaxation Massage by Esthetician', 'Hot Stone Massage', 'Foot Massage'],
             $massageNames
         );
+    }
+
+    public function testServiceNavigationGroupsHydrafacialUnderFacialsAndListsHeadSpa()
+    {
+        $dermaplaning = 'href="/services/dermaplaning"';
+        $microdermabrasion = 'href="/services/microdermabrasion"';
+        $headSpaImage = '/images/services/editorial/japanese-head-spa.webp';
+
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('href="/services/hydra-facial"', false)
+            ->assertSeeInOrder([$dermaplaning, $microdermabrasion, $dermaplaning, $microdermabrasion], false)
+            ->assertSee('href="/services/japanese-head-spa"', false)
+            ->assertSee('src="'.$headSpaImage.'"', false);
+
+        $this->get('/services/hydra-facial')
+            ->assertStatus(301)
+            ->assertRedirect('/services/facials#hydrafacial');
+
+        $this->get('/services/facials')
+            ->assertOk()
+            ->assertSee('id="hydrafacial"', false)
+            ->assertSeeInOrder(['Signature HydraFacial', '$130', 'Deluxe HydraFacial', '$140', 'Platinum HydraFacial', '$150']);
+
+        $this->get('/services/japanese-head-spa')
+            ->assertOk()
+            ->assertSee('Japanese Head Spa pricing')
+            ->assertSee('src="'.$headSpaImage.'"', false)
+            ->assertSee('href="#treatment-menu-japanese-head-spa"', false)
+            ->assertSeeInOrder(['45 min', '$99', '60 min', '$125']);
+
+        $this->assertFileExists(public_path($headSpaImage));
     }
 
     public function testRemovedServiceIsUnavailable()

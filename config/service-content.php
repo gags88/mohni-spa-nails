@@ -23,14 +23,20 @@ return [
         'overview' => ['You do not need to know which facial to book. We begin by looking at your skin, discussing your concerns and selecting the treatment best suited to your goals.'],
         'highlights' => ['Personal skin consultation', 'Targeted professional products', 'Options for hydration, clarity and renewal'],
         'pricing' => ['menuKey' => 'facials'],
-        'sections' => [['title' => 'A thoughtful approach', 'body' => ['Treatments may include cleansing, exfoliation, extractions when appropriate, a targeted mask and finishing products. Advanced options such as HydraFacial, dermaplaning and microdermabrasion are available when your skin would benefit from more focused care.']]],
+        'sections' => [
+            ['title' => 'A thoughtful approach', 'body' => ['Treatments may include cleansing, exfoliation, extractions when appropriate, a targeted mask and finishing products. Dermaplaning and microdermabrasion are also available when your skin would benefit from more focused care.']],
+            [
+                'id' => 'hydrafacial',
+                'title' => 'HydraFacial',
+                'body' => ['HydraFacial combines cleansing, exfoliation, extraction and hydration with targeted serums. Choose from Signature, Deluxe and Platinum HydraFacials.'],
+            ],
+        ],
     ],
-    'hydra-facial' => [
-        'overview_title' => 'Cleanse, extract and hydrate',
-        'overview' => ['HydraFacial is a multi-step treatment that deeply cleanses, exfoliates and replenishes the skin with tailored serums—all within a comfortable appointment.'],
-        'highlights' => ['Deep pore cleansing', 'Gentle exfoliation', 'Immediate hydration'],
-        'pricing' => ['menuKey' => 'hydra-facial'],
-        'sections' => [['title' => 'How it works', 'list' => ['Cleanse and resurface the skin', 'Lift debris from congested pores', 'Infuse hydrating antioxidants and serums']]],
+    'japanese-head-spa' => [
+        'overview_title' => 'What to expect',
+        'overview' => ['Recline comfortably while your scalp and hair are gently cleansed and rinsed. A slow scalp massage gives you time to unwind.'],
+        'highlights' => ['Gentle scalp cleansing', 'Soothing water rinse', 'Relaxing scalp massage'],
+        'pricing' => ['menuKey' => 'japanese-head-spa'],
     ],
     'makeup' => [
         'overview_title' => 'Polished and unmistakably you',

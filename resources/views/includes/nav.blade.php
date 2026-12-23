@@ -53,17 +53,17 @@
                                     <ul class="list-unstyled sub-menu">
                                         <li><a href="/services/laser-hair-removal">Laser Hair Removal</a></li>
                                         <li><a href="/services/micro-needling">Microneedling</a></li>
-                                        <li><a href="/services/hydra-facial">Hydra Facial</a></li>
                                         <li><a href="/services/dermaplaning">Dermaplaning</a></li>
+                                        <li><a href="/services/microdermabrasion">Microdermabrasion</a></li>
                                         <li><a href="/services/facials">Facials</a></li>
                                         <li><a href="/services/body-treatments">Body Treatments</a></li>
                                         <li><a href="/services/massage">Massage</a></li>
+                                        <li><a href="/services/japanese-head-spa">Japanese Head Spa</a></li>
                                         <li><a href="/services/makeup">Makeup</a></li>
                                         <li><a href="/services/threading">Threading</a></li>
                                         <li><a href="/services/tinting">Tinting</a></li>
                                         <li><a href="/services/waxing">Waxing</a></li>
                                         <li><a href="/services/manicure-pedicure">Manicure/Pedicure</a></li>
-                                        <li><a href="/services/microdermabrasion">Microdermabrasion</a></li>
                                         <li><a href="/services/nail-recovery">Nail Recovery</a></li>
                                     </ul>
                                 </li>

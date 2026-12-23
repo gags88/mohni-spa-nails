@@ -51,8 +51,9 @@ Route::group(['prefix' => '/services'], function () {
     Route::get("/facials", function () {
         return view('pages.services.service', ['serviceKey' => 'facials']);
     });
-    Route::get("/hydra-facial", function () {
-        return view('pages.services.service', ['serviceKey' => 'hydra-facial']);
+    Route::permanentRedirect('/hydra-facial', '/services/facials#hydrafacial');
+    Route::get('/japanese-head-spa', function () {
+        return view('pages.services.service', ['serviceKey' => 'japanese-head-spa']);
     });
     Route::get("/laser-hair-removal", function () {
         return view('pages.services.laser-hair-removal');
